@@ -1,8 +1,10 @@
 // Jacked in 20 — Service Worker
-// Caches the app shell so the whole thing works offline once loaded.
-// Bump CACHE_NAME whenever index.html changes so users get the update.
-const CACHE_NAME = 'jacked20-cache-v1';
+// Network first, so a published change shows up on the next online launch.
+// The cached copy is the offline fallback.
+const CACHE_PREFIX = 'jacked20-';
+const CACHE_NAME = CACHE_PREFIX + 'cache-v2';
 const ASSETS = [
+  './',
   './index.html',
   './manifest.json',
   './icons/icon-192.png',
@@ -11,30 +13,38 @@ const ASSETS = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME)
+      .then((cache) => cache.addAll(ASSETS.map((url) => new Request(url, { cache: 'reload' }))))
+      .then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
+    // Only remove this app's old caches: other apps can share the same origin.
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith(CACHE_PREFIX) && k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const url = new URL(event.request.url);
+  if (event.request.method !== 'GET' || url.origin !== self.location.origin) return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request)
-        .then((resp) => {
+    // 'no-cache' makes the browser check with the server instead of reusing its HTTP cache.
+    fetch(event.request.url, { cache: 'no-cache' })
+      .then((resp) => {
+        if (resp.ok) {
           const copy = resp.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-          return resp;
-        })
-        .catch(() => cached);
-    })
+          event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy)));
+        }
+        return resp;
+      })
+      .catch(async () => {
+        const cache = await caches.open(CACHE_NAME);
+        const cached = await cache.match(event.request, { ignoreSearch: true });
+        return cached || Response.error();
+      })
   );
 });
