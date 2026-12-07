@@ -392,6 +392,32 @@ const SUBS = {
       {name:'Modified Curl-Up (2s hold)', sets:3, target:12, unit:'reps'},
       {name:'Modified Curl-Up', sets:3, target:14, unit:'reps'},
       {name:'Modified Curl-Up', sets:3, target:16, unit:'reps'}
+    ]},
+  towelPulldown: { id:'sub_towelpull', name:'Towel Lat Pulldown', instructions:[
+      'Stand or sit tall, holding a towel overhead with hands wider than your shoulders.',
+      'Pull the towel tight apart, then draw your elbows down toward your ribs, bringing it to your upper chest.',
+      'Keep pulling outward the whole time, squeeze your shoulder blades, and return slowly without arching.'
+    ], video:'towel lat pulldown no equipment',
+    levels:[
+      {name:'Towel Pulldown', sets:3, target:10, unit:'reps'},
+      {name:'Towel Pulldown', sets:3, target:12, unit:'reps'},
+      {name:'Towel Pulldown (2s squeeze)', sets:3, target:10, unit:'reps'},
+      {name:'Towel Pulldown (2s squeeze)', sets:3, target:12, unit:'reps'},
+      {name:'Towel Pulldown (5s squeeze)', sets:3, target:8, unit:'reps'},
+      {name:'Towel Pulldown (5s squeeze)', sets:3, target:10, unit:'reps'}
+    ]},
+  reverseCrunch: { id:'sub_revcrunch', name:'Reverse Crunch', instructions:[
+      'Lie on your back, arms by your sides, knees bent over your hips.',
+      'Curl your hips a few inches off the floor, bringing knees toward your chest.',
+      'Lower slowly without swinging your legs.'
+    ], video:'reverse crunch proper form',
+    levels:[
+      {name:'Reverse Crunch', sets:3, target:12, unit:'reps'},
+      {name:'Reverse Crunch', sets:3, target:15, unit:'reps'},
+      {name:'Reverse Crunch (3s lower)', sets:3, target:12, unit:'reps'},
+      {name:'Reverse Crunch (3s lower)', sets:3, target:15, unit:'reps'},
+      {name:'Reverse Crunch', sets:3, target:18, unit:'reps'},
+      {name:'Reverse Crunch (3s lower)', sets:3, target:18, unit:'reps'}
     ]}
 };
 
@@ -493,7 +519,7 @@ const PROGRAM = {
         {name:'Reverse Snow Angel', sets:3, target:18, unit:'reps'},
         {name:'Reverse Snow Angel', sets:3, target:20, unit:'reps'}
       ]},
-    { id:'tu4', name:'Hang & Pull-Up', instructions:[
+    { id:'tu4', name:'Hang & Pull-Up', barLevels:[1,2,3,4,5,6], subs:{bar:SUBS.towelPulldown}, instructions:[
         'Find a sturdy bar, branch, or playground equipment.',
         'Early levels: just hang with arms extended, shoulders active (not fully relaxed).',
         'Later levels: pull your chin over the bar, then lower slowly (3-5s) for negatives.'
@@ -588,7 +614,7 @@ const PROGRAM = {
         {name:'Bicycle Crunch', sets:3, target:28, unit:'reps'},
         {name:'Bicycle Crunch', sets:3, target:32, unit:'reps'}
       ]},
-    { id:'th3', name:'Leg Raise', flags:{back:true}, subs:{back:SUBS.deadBug}, instructions:[
+    { id:'th3', name:'Leg Raise', barLevels:[5,6], flags:{back:true}, subs:{back:SUBS.deadBug, bar:SUBS.reverseCrunch}, instructions:[
         'Lie on your back, hands under your hips if it helps, low back pressed into the floor.',
         'Keeping legs straight (or knees bent for easier levels), raise them toward the ceiling.',
         'Lower slowly without letting your lower back arch off the floor.'
@@ -675,10 +701,8 @@ function findExercise(id){
   for(const dow in PROGRAM){
     for(const ex of PROGRAM[dow].exercises){
       if(ex.id===id) return ex;
-      if(ex.subs){
-        if(ex.subs.knee && ex.subs.knee.id===id) return ex.subs.knee;
-        if(ex.subs.back && ex.subs.back.id===id) return ex.subs.back;
-      }
+      const swap = Object.values(ex.subs||{}).find(s=>s.id===id);
+      if(swap) return swap;
     }
   }
   return null;
@@ -694,7 +718,7 @@ function targetText(l){ return l.target + (l.unit==='sec'?'s':' reps') + (l.side
 
 /* ---------------- State / storage ---------------- */
 function defaultState(){
-  return { progress:{}, bests:{}, levelBests:{}, workoutPick:{}, logs:{}, cardio:{}, dayCondition:{}, forceOriginal:{}, meta:{ createdAt: Date.now() } };
+  return { progress:{}, bests:{}, levelBests:{}, workoutPick:{}, noBar:false, logs:{}, cardio:{}, dayCondition:{}, forceOriginal:{}, meta:{ createdAt: Date.now() } };
 }
 function loadState(){
   try{
@@ -740,6 +764,17 @@ let VIEW_DATE = todayDate(); // date the Today tab is currently showing (default
 // the standard move, or a lower-impact substitute if a condition is selected
 // for that day and the person hasn't opted to use the original for this one.
 function getEffectiveExercise(ex, ds){
+  const eff = conditionSwap(ex, ds);
+  if(eff!==ex || !state.noBar || !needsBar(ex)) return eff;
+  // A past day that already has sets for the bar move keeps showing it.
+  if(ds!==dateStr(todayDate()) && state.logs[ds] && state.logs[ds][ex.id]) return ex;
+  return Object.assign({}, ex.subs.bar, {_swapFrom:ex, _swapType:'bar'});
+}
+function needsBar(ex){
+  const level = (state.progress[ex.id] && state.progress[ex.id].level) || 1;
+  return !!ex.barLevels && ex.barLevels.includes(level);
+}
+function conditionSwap(ex, ds){
   const cond = state.dayCondition[ds];
   const forced = state.forceOriginal[ds] && state.forceOriginal[ds][ex.id];
   if(!cond || forced || !ex.flags) return ex;
@@ -892,7 +927,9 @@ function renderToday(){
           <div>
             <div class="name">${eff.name}</div>
             <div class="levelname">Lv ${prog.level}/${eff.levels.length} · ${lvl.name}</div>
-            ${swapped? `<div class="small" style="color:var(--accent);margin-top:3px;" data-untoggle="${base.id}">🔄 Swapped from ${base.name} (${eff._swapType}-friendly) · tap to use original</div>` : ''}
+            ${swapped? (eff._swapType==='bar'
+              ? `<div class="small" style="color:var(--accent);margin-top:3px;">🔄 Swapped from ${base.name} (no bar)</div>`
+              : `<div class="small" style="color:var(--accent);margin-top:3px;" data-untoggle="${base.id}">🔄 Swapped from ${base.name} (${eff._swapType}-friendly) · tap to use original</div>`) : ''}
           </div>
           <span class="pill ${done>=lvl.sets?'good':'level'}">${done}/${lvl.sets} sets</span>
         </div>
@@ -969,14 +1006,24 @@ function pickerHtml(ds, dow, pick){
   const y = new Date(VIEW_DATE); y.setDate(y.getDate()-1);
   const repeat = pick!=='cardio' && trained(dateStr(y), pick);
   const sched = scheduledFor(dow);
+  const usesBar = pick!=='cardio' && PROGRAM[pick].exercises.some(needsBar);
+  const barBtn = (val, label)=> `<button class="btn sm ${!!state.noBar===val?'primary':''}" data-nobar="${val}">${label}</button>`;
   return `<div class="card">
     <h3>Workout</h3>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">${opts}</div>
     <p class="small muted" style="margin:8px 0 0;">Scheduled: ${sched==='cardio'?'Cardio':PROGRAM[sched].label}. Pick whatever suits your space and equipment. ✓ = done earlier this week.</p>
     ${repeat? `<p class="small" style="margin:6px 0 0;color:var(--accent);">You trained ${PROGRAM[pick].label} the day before. A different one gives those muscles time to recover.</p>` : ''}
+    ${usesBar? `<div class="row" style="margin-top:12px;"><span class="small">Pull-up bar</span><div class="btnrow">${barBtn(false,'Have one')}${barBtn(true,'No bar')}</div></div>` : ''}
   </div>`;
 }
 function bindPicker(content, ds, dow){
+  content.querySelectorAll('[data-nobar]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      state.noBar = btn.dataset.nobar==='true';
+      saveState();
+      renderToday();
+    });
+  });
   content.querySelectorAll('[data-pick]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const k = btn.dataset.pick==='cardio' ? 'cardio' : Number(btn.dataset.pick);
@@ -1342,7 +1389,7 @@ function renderProgress(){
     }
   });
   if(subRows.length){
-    html += `<div class="card"><h3>Adapted (knee/back-friendly) Exercises</h3>${subRows.join('')}</div>`;
+    html += `<div class="card"><h3>Swapped-in Exercises</h3>${subRows.join('')}</div>`;
   }
 
   html += `<div class="card"><h3>Cardio</h3><div class="row"><span class="muted small">This week's total</span><span class="pill good">${weeklyCardioMinutes()} min</span></div></div>`;
