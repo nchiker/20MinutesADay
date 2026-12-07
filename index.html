@@ -418,6 +418,19 @@ const SUBS = {
       {name:'Reverse Crunch (3s lower)', sets:3, target:15, unit:'reps'},
       {name:'Reverse Crunch', sets:3, target:18, unit:'reps'},
       {name:'Reverse Crunch (3s lower)', sets:3, target:18, unit:'reps'}
+    ]},
+  raisedBenchDip: { id:'sub_benchdip', name:'Feet-Raised Bench Dip', instructions:[
+      'Hands on a chair or bench braced against a wall, heels up on a second stable seat.',
+      'Bend elbows up to ~90°, staying close to the bench. Stop higher if your shoulders pinch.',
+      'Press back up, keeping shoulders down away from your ears.'
+    ], video:'feet elevated bench dip form',
+    levels:[
+      {name:'Elevated-Feet Bench Dip', sets:3, target:10, unit:'reps'},
+      {name:'Elevated-Feet Bench Dip', sets:3, target:12, unit:'reps'},
+      {name:'Bench Dip (3s down, feet raised)', sets:3, target:10, unit:'reps'},
+      {name:'Bench Dip (2s pause at bottom, feet raised)', sets:3, target:10, unit:'reps'},
+      {name:'Bench Dip (3s down, feet raised)', sets:3, target:12, unit:'reps'},
+      {name:'Elevated-Feet Bench Dip', sets:3, target:15, unit:'reps'}
     ]}
 };
 
@@ -452,7 +465,7 @@ const PROGRAM = {
         {name:'Wall Handstand Push-Up (negative)', sets:3, target:4, unit:'reps'},
         {name:'Wall Handstand Push-Up', sets:3, target:4, unit:'reps'}
       ]},
-    { id:'mo3', name:'Triceps Dip', instructions:[
+    { id:'mo3', name:'Triceps Dip', gear:'dip', gearLevels:[5,6], subs:{dip:SUBS.raisedBenchDip}, instructions:[
         'Hands on a bench or chair edge that cannot slide (brace it against a wall), fingers forward.',
         'Bend elbows up to ~90°, staying close to the bench. Stop higher if your shoulders pinch.',
         'Press back up through the palms; keep shoulders down away from ears.'
@@ -519,7 +532,7 @@ const PROGRAM = {
         {name:'Reverse Snow Angel', sets:3, target:18, unit:'reps'},
         {name:'Reverse Snow Angel', sets:3, target:20, unit:'reps'}
       ]},
-    { id:'tu4', name:'Hang & Pull-Up', barLevels:[1,2,3,4,5,6], subs:{bar:SUBS.towelPulldown}, instructions:[
+    { id:'tu4', name:'Hang & Pull-Up', gear:'bar', gearLevels:[1,2,3,4,5,6], subs:{bar:SUBS.towelPulldown}, instructions:[
         'Find a sturdy bar, branch, or playground equipment.',
         'Early levels: just hang with arms extended, shoulders active (not fully relaxed).',
         'Later levels: pull your chin over the bar, then lower slowly (3-5s) for negatives.'
@@ -614,7 +627,7 @@ const PROGRAM = {
         {name:'Bicycle Crunch', sets:3, target:28, unit:'reps'},
         {name:'Bicycle Crunch', sets:3, target:32, unit:'reps'}
       ]},
-    { id:'th3', name:'Leg Raise', barLevels:[5,6], flags:{back:true}, subs:{back:SUBS.deadBug, bar:SUBS.reverseCrunch}, instructions:[
+    { id:'th3', name:'Leg Raise', gear:'bar', gearLevels:[5,6], flags:{back:true}, subs:{back:SUBS.deadBug, bar:SUBS.reverseCrunch}, instructions:[
         'Lie on your back, hands under your hips if it helps, low back pressed into the floor.',
         'Keeping legs straight (or knees bent for easier levels), raise them toward the ceiling.',
         'Lower slowly without letting your lower back arch off the floor.'
@@ -718,7 +731,7 @@ function targetText(l){ return l.target + (l.unit==='sec'?'s':' reps') + (l.side
 
 /* ---------------- State / storage ---------------- */
 function defaultState(){
-  return { progress:{}, bests:{}, levelBests:{}, workoutPick:{}, noBar:false, logs:{}, cardio:{}, dayCondition:{}, forceOriginal:{}, meta:{ createdAt: Date.now() } };
+  return { progress:{}, bests:{}, levelBests:{}, workoutPick:{}, noBar:false, noDipBars:false, logs:{}, cardio:{}, dayCondition:{}, forceOriginal:{}, meta:{ createdAt: Date.now() } };
 }
 function loadState(){
   try{
@@ -765,14 +778,19 @@ let VIEW_DATE = todayDate(); // date the Today tab is currently showing (default
 // for that day and the person hasn't opted to use the original for this one.
 function getEffectiveExercise(ex, ds){
   const eff = conditionSwap(ex, ds);
-  if(eff!==ex || !state.noBar || !needsBar(ex)) return eff;
-  // A past day that already has sets for the bar move keeps showing it.
+  if(eff!==ex || !needsGear(ex) || !state[GEAR[ex.gear].setting]) return eff;
+  // A past day that already has sets for the original move keeps showing it.
   if(ds!==dateStr(todayDate()) && state.logs[ds] && state.logs[ds][ex.id]) return ex;
-  return Object.assign({}, ex.subs.bar, {_swapFrom:ex, _swapType:'bar'});
+  return Object.assign({}, ex.subs[ex.gear], {_swapFrom:ex, _swapType:ex.gear});
 }
-function needsBar(ex){
+// Equipment a move can need at some levels; "setting" is true when you lack it.
+const GEAR = {
+  bar: { setting:'noBar',     label:'Pull-up bar', none:'No bar' },
+  dip: { setting:'noDipBars', label:'Dip bars',    none:'No bars' }
+};
+function needsGear(ex){
   const level = (state.progress[ex.id] && state.progress[ex.id].level) || 1;
-  return !!ex.barLevels && ex.barLevels.includes(level);
+  return !!ex.gear && ex.gearLevels.includes(level);
 }
 function conditionSwap(ex, ds){
   const cond = state.dayCondition[ds];
@@ -927,8 +945,8 @@ function renderToday(){
           <div>
             <div class="name">${eff.name}</div>
             <div class="levelname">Lv ${prog.level}/${eff.levels.length} · ${lvl.name}</div>
-            ${swapped? (eff._swapType==='bar'
-              ? `<div class="small" style="color:var(--accent);margin-top:3px;">🔄 Swapped from ${base.name} (no bar)</div>`
+            ${swapped? (GEAR[eff._swapType]
+              ? `<div class="small" style="color:var(--accent);margin-top:3px;">🔄 Swapped from ${base.name} (${GEAR[eff._swapType].none.toLowerCase()})</div>`
               : `<div class="small" style="color:var(--accent);margin-top:3px;" data-untoggle="${base.id}">🔄 Swapped from ${base.name} (${eff._swapType}-friendly) · tap to use original</div>`) : ''}
           </div>
           <span class="pill ${done>=lvl.sets?'good':'level'}">${done}/${lvl.sets} sets</span>
@@ -1006,20 +1024,23 @@ function pickerHtml(ds, dow, pick){
   const y = new Date(VIEW_DATE); y.setDate(y.getDate()-1);
   const repeat = pick!=='cardio' && trained(dateStr(y), pick);
   const sched = scheduledFor(dow);
-  const usesBar = pick!=='cardio' && PROGRAM[pick].exercises.some(needsBar);
-  const barBtn = (val, label)=> `<button class="btn sm ${!!state.noBar===val?'primary':''}" data-nobar="${val}">${label}</button>`;
+  const gearRows = (pick==='cardio'? [] : PROGRAM[pick].exercises.filter(needsGear)).map(ex=>{
+    const g = GEAR[ex.gear];
+    const btn = (val, label)=> `<button class="btn sm ${!!state[g.setting]===val?'primary':''}" data-gear="${ex.gear}" data-missing="${val}">${label}</button>`;
+    return `<div class="row" style="margin-top:12px;"><span class="small">${g.label}</span><div class="btnrow">${btn(false,'Have')}${btn(true,g.none)}</div></div>`;
+  }).join('');
   return `<div class="card">
     <h3>Workout</h3>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">${opts}</div>
     <p class="small muted" style="margin:8px 0 0;">Scheduled: ${sched==='cardio'?'Cardio':PROGRAM[sched].label}. Pick whatever suits your space and equipment. ✓ = done earlier this week.</p>
     ${repeat? `<p class="small" style="margin:6px 0 0;color:var(--accent);">You trained ${PROGRAM[pick].label} the day before. A different one gives those muscles time to recover.</p>` : ''}
-    ${usesBar? `<div class="row" style="margin-top:12px;"><span class="small">Pull-up bar</span><div class="btnrow">${barBtn(false,'Have one')}${barBtn(true,'No bar')}</div></div>` : ''}
+    ${gearRows}
   </div>`;
 }
 function bindPicker(content, ds, dow){
-  content.querySelectorAll('[data-nobar]').forEach(btn=>{
+  content.querySelectorAll('[data-gear]').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      state.noBar = btn.dataset.nobar==='true';
+      state[GEAR[btn.dataset.gear].setting] = btn.dataset.missing==='true';
       saveState();
       renderToday();
     });
