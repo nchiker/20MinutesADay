@@ -36,7 +36,7 @@
   input, textarea, select{ user-select:text; }
   #app{ display:flex; flex-direction:column; height:100vh; height:100dvh; max-width:520px; margin:0 auto; position:relative; }
   header.topbar{
-    padding:calc(14px + var(--safe-top)) 18px 12px;
+    padding:calc(8px + var(--safe-top)) 14px 8px;
     display:flex; align-items:center; justify-content:space-between;
     border-bottom:1px solid var(--border);
     background:linear-gradient(180deg,#12172a,#0b0f1a);
@@ -44,7 +44,7 @@
   header.topbar .title{ font-size:19px; font-weight:800; letter-spacing:.2px; }
   header.topbar .title span{ color:var(--accent); }
   header.topbar .subtitle{ font-size:12.5px; color:var(--muted); margin-top:2px; }
-  main{ flex:1; overflow-y:auto; padding:14px 14px calc(90px + var(--safe-bottom)); -webkit-overflow-scrolling:touch; }
+  main{ flex:1; overflow-y:auto; padding:8px 10px calc(72px + var(--safe-bottom)); -webkit-overflow-scrolling:touch; }
   .view{ display:none; }
   .view.active{ display:block; animation:fade .18s ease; }
   @keyframes fade{ from{opacity:0; transform:translateY(4px);} to{opacity:1; transform:none;} }
@@ -63,7 +63,7 @@
   nav.tabbar button .ic{ font-size:19px; line-height:1; }
   nav.tabbar button.active{ color:var(--accent); }
 
-  .card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:12px; }
+  .card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
   .card h3{ margin:0 0 6px; font-size:15px; }
   .row{ display:flex; align-items:center; justify-content:space-between; gap:10px; }
   .muted{ color:var(--muted); }
@@ -91,11 +91,11 @@
   .progressbar > i{ display:block; height:100%; background:var(--accent); border-radius:99px; transition:width .25s ease; }
   .progressbar.mini{ height:6px; }
 
-  .exercise-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:14px; margin-bottom:10px; }
-  .exercise-card .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px; }
+  .exercise-card{ background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:9px 12px; margin-bottom:7px; }
+  .exercise-card .top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px; }
   .exercise-card .name{ font-weight:700; font-size:15.5px; }
   .exercise-card .levelname{ font-size:12.5px; color:var(--muted); margin-top:1px; }
-  .exercise-card .setsdone{ font-size:12px; color:var(--muted); margin-top:8px; }
+  .exercise-card .setsdone{ font-size:12px; color:var(--muted); margin-top:5px; }
 
   dialog#sheet{
     border:none; padding:0; margin:0; width:100%; max-width:520px;
@@ -115,7 +115,15 @@
     padding:10px 12px; border-radius:10px; font-size:14px; font-family:inherit; margin-top:6px;
   }
 
-  summary{ font-weight:700; font-size:15px; cursor:pointer; }
+  summary{ font-weight:700; font-size:13.5px; cursor:pointer; }
+  .chips{ display:flex; gap:5px; }
+  .chips.six{ display:grid; grid-template-columns:repeat(6,1fr); gap:4px; }
+  .chip{ border:none; border-radius:9px; background:var(--surface2); color:var(--text); font-family:inherit; font-size:12.5px; font-weight:700; min-height:34px; padding:0 11px; white-space:nowrap; }
+  .chips.six .chip{ padding:0; font-size:12px; min-width:0; }
+  .chip.on{ background:var(--accent); color:#1a0e02; }
+  .optrow{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; font-size:12.5px; color:var(--muted); }
+  .note{ font-size:11.5px; color:var(--muted); margin-top:6px; }
+  .note.warn{ color:var(--accent); }
   ol.instructions{ margin:8px 0 0; padding-left:20px; font-size:13.5px; color:#c7cede; line-height:1.5; }
   ol.instructions li{ margin-bottom:5px; }
 
@@ -140,7 +148,7 @@
   }
 
   .homer-timer{ display:flex; align-items:center; justify-content:space-between; }
-  .homer-timer .t{ font-size:34px; font-weight:800; font-variant-numeric:tabular-nums; }
+  .homer-timer .t{ font-size:28px; font-weight:800; font-variant-numeric:tabular-nums; }
 
   input[type=number], input[type=text], textarea, select{
     background:var(--surface2); border:1px solid var(--border); color:var(--text);
@@ -148,10 +156,10 @@
   }
   label.flabel{ font-size:12px; color:var(--muted); display:block; margin:10px 0 4px; }
 
-  .weekgrid{ display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:14px;}
-  .weekgrid .d{ text-align:center; font-size:11px; color:var(--muted); padding:8px 2px; border-radius:10px; background:var(--surface); border:1px solid var(--border); }
+  .weekgrid{ display:grid; grid-template-columns:repeat(7,1fr); gap:5px; margin-bottom:8px;}
+  .weekgrid .d{ text-align:center; font-size:11px; color:var(--muted); padding:4px 2px; border-radius:10px; line-height:1.25; background:var(--surface); border:1px solid var(--border); }
   .weekgrid .d.today{ border-color:var(--accent); color:var(--accent); font-weight:800; }
-  .weekgrid .d .dot{ width:6px; height:6px; border-radius:99px; background:var(--good); margin:4px auto 0; }
+  .weekgrid .d .dot{ width:6px; height:6px; border-radius:99px; background:var(--good); margin:2px auto 0; }
 
   .histitem{ border-bottom:1px solid var(--border); padding:10px 0; }
   .histitem:last-child{ border-bottom:none; }
@@ -838,7 +846,7 @@ function renderWeekGrid(){
     const hasActivity = !!state.logs[ds] && Object.keys(state.logs[ds]).length>0 || (state.cardio[ds] && state.cardio[ds].length>0);
     html += `<div class="d ${isToday?'today':''}" data-date="${ds}">
       ${DAY_SHORT[d.getDay()]}<br>${d.getDate()}
-      ${hasActivity? '<div class="dot"></div>' : '<div style="height:6px;margin-top:4px;"></div>'}
+      ${hasActivity? '<div class="dot"></div>' : '<div style="height:6px;margin-top:2px;"></div>'}
     </div>`;
   }
   grid.innerHTML = html;
@@ -879,7 +887,6 @@ function renderToday(){
   const day = PROGRAM[pick];
   document.getElementById('headerRight').textContent = day.label + ' Day';
 
-  const cond = state.dayCondition[ds] || '';
   const effList = day.exercises.map(ex=> ({ base:ex, eff:getEffectiveExercise(ex, ds) }));
 
   let totalSetsTarget=0, totalSetsDone=0;
@@ -892,20 +899,7 @@ function renderToday(){
   });
   const pct = totalSetsTarget? Math.round(100*totalSetsDone/totalSetsTarget) : 0;
 
-  const condBtn = (val, label)=> `<button class="btn sm ${cond===val?'primary':''}" data-cond="${val}">${label}</button>`;
-
   let html = pickerHtml(ds, dow, pick) + `
-    <div class="card">
-      <h3>How are you feeling today?</h3>
-      <div class="btnrow" style="flex-wrap:wrap; gap:8px;">
-        ${condBtn('', 'Normal')}
-        ${condBtn('knee', 'Knee')}
-        ${condBtn('back', 'Back')}
-        ${condBtn('both', 'Both')}
-      </div>
-      ${cond? `<p class="small muted" style="margin:8px 0 0;">Lower-impact swaps applied where needed today. Not medical advice — ease off or stop if anything hurts, and check with a doctor or physical therapist if pain persists.</p>` : ''}
-    </div>
-
     <details class="card">
       <summary>Warm up first (3 min)</summary>
       <ol class="instructions">
@@ -917,16 +911,15 @@ function renderToday(){
     </details>
 
     <div class="card">
-      <div class="row"><h3 style="margin:0;">20-Minute Session</h3><span class="pill">${totalSetsDone}/${totalSetsTarget} sets</span></div>
-      <div class="progressbar" style="margin:10px 0 12px;"><i style="width:${pct}%"></i></div>
       <div class="homer-timer">
         <div class="t" id="homerDisplay">${formatClock(homerSeconds)}</div>
+        <span class="pill">${totalSetsDone}/${totalSetsTarget} sets</span>
         <div class="btnrow">
           <button class="btn sm" id="homerToggle">${homerRunning?'Pause':'Start'}</button>
           <button class="btn sm ghost" id="homerReset">Reset</button>
         </div>
       </div>
-      <p class="small muted" style="margin:8px 0 0;">Optional guide — do your 4 exercises below in any order, resting as needed. Log every set as you go.</p>
+      <div class="progressbar mini" style="margin-top:8px;"><i style="width:${pct}%"></i></div>
     </div>
   `;
 
@@ -946,17 +939,16 @@ function renderToday(){
             <div class="name">${eff.name}</div>
             <div class="levelname">Lv ${prog.level}/${eff.levels.length} · ${lvl.name}</div>
             ${swapped? (GEAR[eff._swapType]
-              ? `<div class="small" style="color:var(--accent);margin-top:3px;">🔄 Swapped from ${base.name} (${GEAR[eff._swapType].none.toLowerCase()})</div>`
-              : `<div class="small" style="color:var(--accent);margin-top:3px;" data-untoggle="${base.id}">🔄 Swapped from ${base.name} (${eff._swapType}-friendly) · tap to use original</div>`) : ''}
+              ? `<div class="small" style="color:var(--accent);margin-top:3px;">🔄 For ${base.name} (${GEAR[eff._swapType].none.toLowerCase()})</div>`
+              : `<div class="small" style="color:var(--accent);margin-top:3px;" data-untoggle="${base.id}">🔄 For ${base.name} · tap for original</div>`) : ''}
           </div>
           <span class="pill ${done>=lvl.sets?'good':'level'}">${done}/${lvl.sets} sets</span>
         </div>
         <div class="progressbar mini"><i style="width:${Math.round(100*done/lvl.sets)}%"></i></div>
         <div class="setsdone">
-          Target: ${targetText(lvl)} per set
-          ${best!==undefined? ' · Best: '+formatBest(best,lvl.unit) : ''}
+          Target: ${targetText(lvl)}${best!==undefined? ' · Best: '+formatBest(best,lvl.unit) : ''}
+          ${ready? '<span class="newpb"> · 🔥 Level up</span>' : ''}
         </div>
-        ${ready? `<div class="suggestbanner"><span>🔥 Ready to level up!</span></div>` : ''}
       </div>
     `;
   });
@@ -1019,22 +1011,26 @@ function pickerHtml(ds, dow, pick){
   const opts = [1,2,3,4,5,'cardio'].map(k=>{
     const label = k==='cardio' ? 'Cardio' : PROGRAM[k].label;
     const done = k!=='cardio' && earlier.some(d=>trained(d,k));
-    return `<button class="btn sm ${k===pick?'primary':''}" data-pick="${k}">${label}${done?' ✓':''}</button>`;
+    return `<button class="chip ${k===pick?'on':''}" data-pick="${k}">${label}${done?' ✓':''}</button>`;
   }).join('');
   const y = new Date(VIEW_DATE); y.setDate(y.getDate()-1);
   const repeat = pick!=='cardio' && trained(dateStr(y), pick);
   const sched = scheduledFor(dow);
   const gearRows = (pick==='cardio'? [] : PROGRAM[pick].exercises.filter(needsGear)).map(ex=>{
     const g = GEAR[ex.gear];
-    const btn = (val, label)=> `<button class="btn sm ${!!state[g.setting]===val?'primary':''}" data-gear="${ex.gear}" data-missing="${val}">${label}</button>`;
-    return `<div class="row" style="margin-top:12px;"><span class="small">${g.label}</span><div class="btnrow">${btn(false,'Have')}${btn(true,g.none)}</div></div>`;
+    const btn = (val, label)=> `<button class="chip ${!!state[g.setting]===val?'on':''}" data-gear="${ex.gear}" data-missing="${val}">${label}</button>`;
+    return `<div class="optrow"><span>${g.label}</span><div class="chips">${btn(false,'Have')}${btn(true,g.none)}</div></div>`;
   }).join('');
+  const strength = pick!=='cardio';
+  const cond = state.dayCondition[ds] || '';
+  const condBtn = (val, label)=> `<button class="chip ${cond===val?'on':''}" data-cond="${val}">${label}</button>`;
   return `<div class="card">
-    <h3>Workout</h3>
-    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">${opts}</div>
-    <p class="small muted" style="margin:8px 0 0;">Scheduled: ${sched==='cardio'?'Cardio':PROGRAM[sched].label}. Pick whatever suits your space and equipment. ✓ = done earlier this week.</p>
-    ${repeat? `<p class="small" style="margin:6px 0 0;color:var(--accent);">You trained ${PROGRAM[pick].label} the day before. A different one gives those muscles time to recover.</p>` : ''}
+    <div class="chips six">${opts}</div>
+    ${pick!==sched? `<div class="note">Scheduled today: ${sched==='cardio'?'Cardio':PROGRAM[sched].label}</div>` : ''}
+    ${repeat? `<div class="note warn">${PROGRAM[pick].label} was trained the day before. Another gives those muscles a rest.</div>` : ''}
+    ${strength? `<div class="optrow"><span>Feeling</span><div class="chips">${condBtn('','Good')}${condBtn('knee','Knee')}${condBtn('back','Back')}${condBtn('both','Both')}</div></div>` : ''}
     ${gearRows}
+    ${strength && cond? `<div class="note">Gentler swaps applied. Not medical advice: stop if anything hurts, and see a doctor or physical therapist if pain persists.</div>` : ''}
   </div>`;
 }
 function bindPicker(content, ds, dow){
