@@ -115,6 +115,7 @@
     padding:10px 12px; border-radius:10px; font-size:14px; font-family:inherit; margin-top:6px;
   }
 
+  summary{ font-weight:700; font-size:15px; cursor:pointer; }
   ol.instructions{ margin:8px 0 0; padding-left:20px; font-size:13.5px; color:#c7cede; line-height:1.5; }
   ol.instructions li{ margin-bottom:5px; }
 
@@ -348,7 +349,7 @@ const SUBS = {
     levels:[
       {name:'Bird Dog', sets:3, target:8, unit:'reps'},
       {name:'Bird Dog', sets:3, target:10, unit:'reps'},
-      {name:'Bird Dog (2s hold)', sets:3, target:12, unit:'reps'},
+      {name:'Bird Dog (2s hold)', sets:3, target:10, unit:'reps'},
       {name:'Bird Dog (2s hold)', sets:3, target:12, unit:'reps'},
       {name:'Bird Dog (3s hold)', sets:3, target:14, unit:'reps'},
       {name:'Bird Dog (3s hold)', sets:3, target:16, unit:'reps'}
@@ -426,8 +427,8 @@ const PROGRAM = {
         {name:'Wall Handstand Push-Up', sets:3, target:4, unit:'reps'}
       ]},
     { id:'mo3', name:'Triceps Dip', instructions:[
-        'Hands on a stable bench or chair edge, fingers pointing forward.',
-        'Lower your body by bending elbows to ~90°, staying close to the bench.',
+        'Hands on a bench or chair edge that cannot slide (brace it against a wall), fingers forward.',
+        'Bend elbows up to ~90°, staying close to the bench. Stop higher if your shoulders pinch.',
         'Press back up through the palms; keep shoulders down away from ears.'
       ], video:'bench tricep dip proper form',
       levels:[
@@ -454,7 +455,7 @@ const PROGRAM = {
   ]},
   2: { label:'Pull', exercises: [
     { id:'tu1', name:'Table / Doorframe Row', instructions:[
-        'Grip a sturdy table edge or doorframe, lean back with arms extended, body straight.',
+        'Grip a heavy table or solid doorframe (test that it holds your weight), lean back, arms extended, body straight.',
         'Pull your chest toward your hands, squeezing shoulder blades together.',
         'Lower under control back to a full stretch.'
       ], video:'bodyweight table row tutorial',
@@ -473,11 +474,11 @@ const PROGRAM = {
       ], video:'superman exercise correct form',
       levels:[
         {name:'Superman Hold', sets:3, target:15, unit:'sec'},
-        {name:'Superman Hold', sets:3, target:30, unit:'sec'},
+        {name:'Superman Hold', sets:3, target:20, unit:'sec'},
         {name:'Superman Arm + Leg Raise (alternating)', sets:3, target:30, unit:'sec'},
+        {name:'Superman Hold', sets:3, target:30, unit:'sec'},
         {name:'Superman Hold', sets:3, target:40, unit:'sec'},
-        {name:'Superman Hold', sets:3, target:50, unit:'sec'},
-        {name:'Superman Hold', sets:3, target:60, unit:'sec'}
+        {name:'Superman Hold', sets:3, target:45, unit:'sec'}
       ]},
     { id:'tu3', name:'Reverse Snow Angel', flags:{back:true}, subs:{back:SUBS.wallSlides}, instructions:[
         'Lie face down, arms at your sides, palms down.',
@@ -507,7 +508,7 @@ const PROGRAM = {
       ]}
   ]},
   3: { label:'Legs', exercises: [
-    { id:'we1', name:'Bodyweight Squat', flags:{knee:true}, subs:{knee:SUBS.chairSitStand}, instructions:[
+    { id:'we1', name:'Bodyweight Squat', flags:{knee:true, back:true}, subs:{knee:SUBS.chairSitStand, back:SUBS.chairSitStand}, instructions:[
         'Feet shoulder-width, toes slightly out.',
         'Push hips back and bend knees to descend, chest up, until thighs are ~parallel.',
         'Drive through your heels to stand back up.'
@@ -520,7 +521,7 @@ const PROGRAM = {
         {name:'Assisted Pistol Squat', sets:3, target:6, unit:'reps'},
         {name:'Pistol Squat', sets:3, target:4, unit:'reps'}
       ]},
-    { id:'we2', name:'Reverse Lunge', flags:{knee:true}, subs:{knee:SUBS.hipAbduction}, instructions:[
+    { id:'we2', name:'Reverse Lunge', flags:{knee:true, back:true}, subs:{knee:SUBS.hipAbduction, back:SUBS.hipAbduction}, instructions:[
         'Step one foot back, lowering that knee toward the floor.',
         'Front shin stays vertical, chest tall.',
         'Push through the front heel to return to standing; alternate legs.'
@@ -588,7 +589,7 @@ const PROGRAM = {
         {name:'Bicycle Crunch', sets:3, target:32, unit:'reps'}
       ]},
     { id:'th3', name:'Leg Raise', flags:{back:true}, subs:{back:SUBS.deadBug}, instructions:[
-        'Lie on your back, hands under your lower back for support if needed.',
+        'Lie on your back, hands under your hips if it helps, low back pressed into the floor.',
         'Keeping legs straight (or knees bent for easier levels), raise them toward the ceiling.',
         'Lower slowly without letting your lower back arch off the floor.'
       ], video:'leg raise proper form abs',
@@ -600,7 +601,7 @@ const PROGRAM = {
         {name:'Hanging Knee Raise', sets:3, target:8, unit:'reps'},
         {name:'Hanging Leg Raise', sets:3, target:8, unit:'reps'}
       ]},
-    { id:'th4', name:'Mountain Climbers', flags:{knee:true}, subs:{knee:SUBS.standingMarch}, instructions:[
+    { id:'th4', name:'Mountain Climbers', flags:{knee:true, back:true}, subs:{knee:SUBS.standingMarch, back:SUBS.standingMarch}, instructions:[
         'Start in a high plank, hands under shoulders.',
         'Drive knees alternately toward your chest at a brisk, controlled pace.',
         'Keep hips low and core tight — don\'t let your hips pop up.'
@@ -628,7 +629,7 @@ const PROGRAM = {
         {name:'Burpee with Tuck Jump', sets:3, target:8, unit:'reps'},
         {name:'Burpee with Tuck Jump', sets:3, target:10, unit:'reps'}
       ]},
-    { id:'fr2', name:'Jump Squat', flags:{knee:true}, subs:{knee:SUBS.wallSquatPulse}, instructions:[
+    { id:'fr2', name:'Jump Squat', flags:{knee:true, back:true}, subs:{knee:SUBS.wallSquatPulse, back:SUBS.wallSquatPulse}, instructions:[
         'Start in a squat stance, chest up.',
         'Lower into a squat, then explode upward into a jump.',
         'Land softly, absorbing through bent knees, and reset before the next rep.'
@@ -641,7 +642,7 @@ const PROGRAM = {
         {name:'Jump Squat (max height)', sets:3, target:12, unit:'reps'},
         {name:'Jump Squat', sets:3, target:15, unit:'reps'}
       ]},
-    { id:'fr3', name:'High Knees', flags:{knee:true}, subs:{knee:SUBS.standingMarch}, instructions:[
+    { id:'fr3', name:'High Knees', flags:{knee:true, back:true}, subs:{knee:SUBS.standingMarch, back:SUBS.standingMarch}, instructions:[
         'Jog in place, driving knees up toward hip height.',
         'Pump your arms and stay light on your feet.',
         'Keep your torso upright — avoid leaning back.'
@@ -670,9 +671,30 @@ const PROGRAM = {
   ]}
 };
 
+function findExercise(id){
+  for(const dow in PROGRAM){
+    for(const ex of PROGRAM[dow].exercises){
+      if(ex.id===id) return ex;
+      if(ex.subs){
+        if(ex.subs.knee && ex.subs.knee.id===id) return ex.subs.knee;
+        if(ex.subs.back && ex.subs.back.id===id) return ex.subs.back;
+      }
+    }
+  }
+  return null;
+}
+
+// Moves done one side at a time: the target applies to each side.
+const PER_SIDE = {'sub_hipabd': 'all', 'sub_birddog': 'all', 'sub_deadbug': 'all', 'we2': 'all', 'th1': 'all', 'we3': [3, 5, 6], 'tu1': [6], 'we1': [5, 6], 'we4': [6], 'mo1': [6]};
+for(const id in PER_SIDE){
+  const ex = findExercise(id);
+  ex.levels.forEach((l,i)=>{ if(PER_SIDE[id]==='all' || PER_SIDE[id].includes(i+1)) l.side = true; });
+}
+function targetText(l){ return l.target + (l.unit==='sec'?'s':' reps') + (l.side?' each side':''); }
+
 /* ---------------- State / storage ---------------- */
 function defaultState(){
-  return { progress:{}, bests:{}, logs:{}, cardio:{}, dayCondition:{}, forceOriginal:{}, meta:{ createdAt: Date.now() } };
+  return { progress:{}, bests:{}, levelBests:{}, workoutPick:{}, logs:{}, cardio:{}, dayCondition:{}, forceOriginal:{}, meta:{ createdAt: Date.now() } };
 }
 function loadState(){
   try{
@@ -688,6 +710,21 @@ function loadState(){
 function saveState(){ localStorage.setItem(DB_KEY, JSON.stringify(state)); }
 let state = loadState();
 
+// Older data kept one best per exercise, mixing levels (and seconds with reps).
+// Carry it over to the current level only if it was logged in that level's unit.
+function migrateBests(){
+  for(const id in state.bests){
+    const ex = findExercise(id);
+    if(!ex || state.levelBests[id]) continue;
+    const level = (state.progress[id] && state.progress[id].level) || 1;
+    const unit = ex.levels[level-1].unit;
+    const v = state.bests[id];
+    const sameUnit = Object.values(state.logs).some(day=> (day[id]||[]).some(s=>s.v===v && s.unit===unit));
+    state.levelBests[id] = sameUnit ? {[level]:v} : {};
+  }
+}
+function bestFor(id, level){ return (state.levelBests[id]||{})[level]; }
+
 function ensureProgress(exId){
   if(!state.progress[exId]) state.progress[exId] = { level:1, streak:0, lastSuccessDate:null };
   return state.progress[exId];
@@ -698,19 +735,6 @@ function pad2(n){ return n<10 ? '0'+n : ''+n; }
 function dateStr(d){ return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate()); }
 function todayDate(){ return new Date(); }
 let VIEW_DATE = todayDate(); // date the Today tab is currently showing (defaults to today, can't navigate forward)
-
-function findExercise(id){
-  for(const dow in PROGRAM){
-    for(const ex of PROGRAM[dow].exercises){
-      if(ex.id===id) return ex;
-      if(ex.subs){
-        if(ex.subs.knee && ex.subs.knee.id===id) return ex.subs.knee;
-        if(ex.subs.back && ex.subs.back.id===id) return ex.subs.back;
-      }
-    }
-  }
-  return null;
-}
 
 // Given a base exercise and the date, return the version to actually show/log —
 // the standard move, or a lower-impact substitute if a condition is selected
@@ -790,13 +814,16 @@ function renderToday(){
 
   const content = document.getElementById('todayContent');
 
-  if(dow===0 || dow===6){
+  const pick = workoutFor(ds, dow);
+  if(pick==='cardio'){
     document.getElementById('headerRight').textContent = 'Cardio';
     renderCardioDay(ds, content);
+    content.insertAdjacentHTML('afterbegin', pickerHtml(ds, dow, pick));
+    bindPicker(content, ds, dow);
     return;
   }
 
-  const day = PROGRAM[dow];
+  const day = PROGRAM[pick];
   document.getElementById('headerRight').textContent = day.label + ' Day';
 
   const cond = state.dayCondition[ds] || '';
@@ -814,7 +841,7 @@ function renderToday(){
 
   const condBtn = (val, label)=> `<button class="btn sm ${cond===val?'primary':''}" data-cond="${val}">${label}</button>`;
 
-  let html = `
+  let html = pickerHtml(ds, dow, pick) + `
     <div class="card">
       <h3>How are you feeling today?</h3>
       <div class="btnrow" style="flex-wrap:wrap; gap:8px;">
@@ -825,6 +852,16 @@ function renderToday(){
       </div>
       ${cond? `<p class="small muted" style="margin:8px 0 0;">Lower-impact swaps applied where needed today. Not medical advice — ease off or stop if anything hurts, and check with a doctor or physical therapist if pain persists.</p>` : ''}
     </div>
+
+    <details class="card">
+      <summary>Warm up first (3 min)</summary>
+      <ol class="instructions">
+        <li>1 minute of easy marching in place.</li>
+        <li>Arm circles, shoulder rolls and gentle torso turns.</li>
+        <li>Hip circles, leg swings and a few shallow, pain-free squats.</li>
+        <li>Make your first set an easy one. Rest 30–90 seconds between sets.</li>
+      </ol>
+    </details>
 
     <div class="card">
       <div class="row"><h3 style="margin:0;">20-Minute Session</h3><span class="pill">${totalSetsDone}/${totalSetsTarget} sets</span></div>
@@ -845,7 +882,7 @@ function renderToday(){
     const lvl = eff.levels[prog.level-1];
     const setsToday = (state.logs[ds]&&state.logs[ds][eff.id]) || [];
     const done = Math.min(setsToday.length, lvl.sets);
-    const best = state.bests[eff.id];
+    const best = bestFor(eff.id, prog.level);
     const ready = prog.streak >= LEVELUP_STREAK && prog.level < eff.levels.length;
     const swapped = !!eff._swapFrom;
 
@@ -861,7 +898,7 @@ function renderToday(){
         </div>
         <div class="progressbar mini"><i style="width:${Math.round(100*done/lvl.sets)}%"></i></div>
         <div class="setsdone">
-          Target: ${lvl.target}${lvl.unit==='sec'?'s':' reps'} per set
+          Target: ${targetText(lvl)} per set
           ${best!==undefined? ' · Best: '+formatBest(best,lvl.unit) : ''}
         </div>
         ${ready? `<div class="suggestbanner"><span>🔥 Ready to level up!</span></div>` : ''}
@@ -870,6 +907,7 @@ function renderToday(){
   });
 
   content.innerHTML = html;
+  bindPicker(content, ds, dow);
 
   content.querySelectorAll('[data-cond]').forEach(btn=>{
     btn.addEventListener('click', (e)=>{
@@ -899,6 +937,55 @@ function renderToday(){
 
   document.getElementById('homerToggle').addEventListener('click', toggleHomer);
   document.getElementById('homerReset').addEventListener('click', resetHomer);
+}
+
+/* ---------------- Workout picker ---------------- */
+function scheduledFor(dow){ return PROGRAM[dow] ? dow : 'cardio'; }
+function workoutFor(ds, dow){ return state.workoutPick[ds] || scheduledFor(dow); }
+
+// Did this date include any set from the given workout (substitutes included)?
+function trained(ds, key){
+  const logs = state.logs[ds];
+  if(!logs) return false;
+  return PROGRAM[key].exercises.some(ex=>
+    [ex, ...Object.values(ex.subs||{})].some(e=> logs[e.id] && logs[e.id].length));
+}
+// Dates from Monday of the viewed week up to the day before the viewed date.
+function earlierThisWeek(){
+  const out=[];
+  for(let i=1;i<=(VIEW_DATE.getDay()+6)%7;i++){
+    const d = new Date(VIEW_DATE); d.setDate(d.getDate()-i);
+    out.push(dateStr(d));
+  }
+  return out;
+}
+function pickerHtml(ds, dow, pick){
+  const earlier = earlierThisWeek();
+  const opts = [1,2,3,4,5,'cardio'].map(k=>{
+    const label = k==='cardio' ? 'Cardio' : PROGRAM[k].label;
+    const done = k!=='cardio' && earlier.some(d=>trained(d,k));
+    return `<button class="btn sm ${k===pick?'primary':''}" data-pick="${k}">${label}${done?' ✓':''}</button>`;
+  }).join('');
+  const y = new Date(VIEW_DATE); y.setDate(y.getDate()-1);
+  const repeat = pick!=='cardio' && trained(dateStr(y), pick);
+  const sched = scheduledFor(dow);
+  return `<div class="card">
+    <h3>Workout</h3>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px;">${opts}</div>
+    <p class="small muted" style="margin:8px 0 0;">Scheduled: ${sched==='cardio'?'Cardio':PROGRAM[sched].label}. Pick whatever suits your space and equipment. ✓ = done earlier this week.</p>
+    ${repeat? `<p class="small" style="margin:6px 0 0;color:var(--accent);">You trained ${PROGRAM[pick].label} the day before. A different one gives those muscles time to recover.</p>` : ''}
+  </div>`;
+}
+function bindPicker(content, ds, dow){
+  content.querySelectorAll('[data-pick]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const k = btn.dataset.pick==='cardio' ? 'cardio' : Number(btn.dataset.pick);
+      if(k===scheduledFor(dow)) delete state.workoutPick[ds];
+      else state.workoutPick[ds] = k;
+      saveState();
+      renderToday();
+    });
+  });
 }
 
 function formatBest(v, unit){ return unit==='sec' ? v+'s' : v+' reps'; }
@@ -972,7 +1059,7 @@ function renderCardioDay(ds, content){
     entries.slice().reverse().forEach((e,idx)=>{
       const realIdx = entries.length-1-idx;
       html += `<div class="histitem">
-        <div class="row"><span class="date">${e.activity}${e.distance? ' · '+e.distance:''}</span><span class="pill">${e.minutes} min</span></div>
+        <div class="row"><span class="date">${escapeHtml(String(e.activity))}${e.distance? ' · '+escapeHtml(String(e.distance)):''}</span><span class="pill">${e.minutes} min</span></div>
         ${e.notes? `<div class="line">${escapeHtml(e.notes)}</div>`:''}
         <div class="line">${new Date(e.ts).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})}
           <span style="float:right;color:var(--bad);cursor:pointer;" data-del="${realIdx}">Remove</span>
@@ -1061,11 +1148,11 @@ sheet.addEventListener('close', ()=>{
 function renderSheetContent(ex, prog, ds){
   const lvl = ex.levels[prog.level-1];
   const setsToday = (state.logs[ds]&&state.logs[ds][ex.id]) || [];
-  const best = state.bests[ex.id];
+  const best = bestFor(ex.id, prog.level);
   sheetStepperVal = lvl.target;
 
   let levelOptions = ex.levels.map((l,i)=>
-    `<option value="${i+1}" ${i+1===prog.level?'selected':''}>Lv ${i+1} — ${l.name} (${l.sets}×${l.target}${l.unit==='sec'?'s':''})</option>`
+    `<option value="${i+1}" ${i+1===prog.level?'selected':''}>Lv ${i+1} — ${l.name} (${l.sets}×${l.target}${l.unit==='sec'?'s':''}${l.side?' each side':''})</option>`
   ).join('');
 
   const readyToLevel = prog.streak >= LEVELUP_STREAK && prog.level < ex.levels.length;
@@ -1111,6 +1198,8 @@ function renderSheetContent(ex, prog, ds){
   document.getElementById('sheetClose').addEventListener('click', closeSheet);
   document.getElementById('levelSelect').addEventListener('change', (e)=>{
     prog.level = parseInt(e.target.value,10);
+    prog.streak = 0;
+    prog.lastSuccessDate = null;
     saveState();
     renderSheetContent(ex, prog, ds);
   });
@@ -1136,7 +1225,7 @@ function renderLogger(ex, prog, ds, lvl){
         <button class="btn sm ghost" id="tReset">Reset</button>
         <button class="btn sm primary" id="tLog">Log Set</button>
       </div>
-      <p class="small muted" style="text-align:center;margin-top:10px;">Target: ${lvl.target}s · Start the timer, hold the position, then Log Set.</p>
+      <p class="small muted" style="text-align:center;margin-top:10px;">Target: ${targetText(lvl)} · Start the timer, hold the position, then Log Set.</p>
     `;
     document.getElementById('tStart').addEventListener('click', ()=>{
       if(sheetTimer.running){
@@ -1168,7 +1257,7 @@ function renderLogger(ex, prog, ds, lvl){
         <div class="val" id="stepVal">${sheetStepperVal}</div>
         <button id="stepUp">+</button>
       </div>
-      <p class="small muted" style="text-align:center;">Target: ${lvl.target} reps</p>
+      <p class="small muted" style="text-align:center;">Target: ${targetText(lvl)}</p>
       <button class="btn primary block" id="repLog">Log Set (${sheetStepperVal} reps)</button>
     `;
     const upd = ()=>{
@@ -1192,8 +1281,10 @@ function logSet(ex, prog, ds, lvl, val, unit){
   state.logs[ds][ex.id].push({v:val, unit, ts:Date.now()});
 
   let newPB=false;
-  if(state.bests[ex.id]===undefined || val>state.bests[ex.id]){
-    state.bests[ex.id]=val; newPB=true;
+  const prev = bestFor(ex.id, prog.level);
+  if(prev===undefined || val>prev){
+    if(!state.levelBests[ex.id]) state.levelBests[ex.id]={};
+    state.levelBests[ex.id][prog.level]=val; newPB=true;
   }
 
   // Evaluate "day success" for leveling: all of the last `lvl.sets` sets meet/exceed target
@@ -1221,7 +1312,7 @@ function renderProgress(){
     day.exercises.forEach(ex=>{
       const prog = ensureProgress(ex.id);
       const lvl = ex.levels[prog.level-1];
-      const best = state.bests[ex.id];
+      const best = bestFor(ex.id, prog.level);
       const pct = Math.round(100*prog.level/ex.levels.length);
       html += `
         <div style="margin:12px 0;">
@@ -1237,10 +1328,10 @@ function renderProgress(){
   // Any low-impact substitutes the person has actually used get their own progress line.
   const subRows = [];
   Object.values(SUBS).forEach(sub=>{
-    if(state.progress[sub.id] || state.bests[sub.id]!==undefined){
+    if(state.progress[sub.id] || state.levelBests[sub.id]){
       const prog = ensureProgress(sub.id);
       const lvl = sub.levels[prog.level-1];
-      const best = state.bests[sub.id];
+      const best = bestFor(sub.id, prog.level);
       subRows.push(`
         <div style="margin:12px 0;">
           <div class="row"><span style="font-weight:600;font-size:13.5px;">${sub.name}</span>
@@ -1254,7 +1345,7 @@ function renderProgress(){
     html += `<div class="card"><h3>Adapted (knee/back-friendly) Exercises</h3>${subRows.join('')}</div>`;
   }
 
-  html += `<div class="card"><h3>Weekend Cardio</h3><div class="row"><span class="muted small">This week's total</span><span class="pill good">${weeklyCardioMinutes()} min</span></div></div>`;
+  html += `<div class="card"><h3>Cardio</h3><div class="row"><span class="muted small">This week's total</span><span class="pill good">${weeklyCardioMinutes()} min</span></div></div>`;
   el.innerHTML = html;
 }
 
@@ -1319,6 +1410,7 @@ document.getElementById('fileInput').addEventListener('change', (e)=>{
       const parsed = JSON.parse(evt.target.result);
       if(!parsed || typeof parsed!=='object') throw new Error('bad file');
       state = Object.assign(defaultState(), parsed);
+      migrateBests();
       saveState();
       showToast('Backup restored ✅');
       switchTab('today');
@@ -1352,9 +1444,20 @@ function escapeHtml(str){
 }
 
 /* ---------------- Init ---------------- */
+migrateBests();
+let lastSeenDay = dateStr(todayDate());
 // Catch the timers up as soon as the app comes back to the foreground.
 document.addEventListener('visibilitychange', ()=>{
   if(document.hidden) return;
+  const now = dateStr(todayDate());
+  if(now!==lastSeenDay){
+    if(dateStr(VIEW_DATE)===lastSeenDay){
+      VIEW_DATE = todayDate();
+      if(sheet.open) closeSheet();
+      renderToday();
+    }
+    lastSeenDay = now;
+  }
   tickHomer();
   if(sheetTimer.running) tickSheetTimer();
 });
